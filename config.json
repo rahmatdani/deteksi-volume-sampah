@@ -1,0 +1,18 @@
+{
+  "app_config": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": false,
+    "upload_folder": "uploads",
+    "allowed_extensions": ["jpg", "jpeg", "png", "bmp", "tiff"],
+    "max_content_length": 16777216,
+    "trash_detection": {
+      "min_area_threshold": 100,
+      "morph_kernel_size": 3,
+      "canny_low_threshold": 50,
+      "canny_high_threshold": 150,
+      "aspect_ratio_min": 0.2,
+      "aspect_ratio_max": 5.0
+    }
+  }
+}

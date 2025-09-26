@@ -1,0 +1,56 @@
+# Contoh penggunaan API deteksi volume sampah
+
+Contoh penggunaan API deteksi volume sampah:
+
+1. Mengirim gambar tanpa dimensi kontainer:
+   POST /detect-volume
+   Content-Type: multipart/form-data
+   Body: image=<file>
+
+   Response:
+   {
+     "volume_percentage": 24.5,
+     "estimated_volume_units": 2.45,
+     "total_trash_area": 12450,
+     "image_dimensions": {
+       "width": 1920,
+       "height": 1080
+     },
+     "trash_contours_count": 3,
+     "trash_details": [...]
+   }
+
+2. Mengirim gambar dengan dimensi kontainer:
+   POST /detect-volume
+   Content-Type: multipart/form-data
+   Body: 
+     image=<file>
+     container_width=640
+     container_height=480
+     container_depth=300
+
+   Response:
+   {
+     "volume_percentage": 15.2,
+     "estimated_volume_units": 29491200.0,
+     "total_trash_area": 8500,
+     "image_dimensions": {
+       "width": 1920,
+       "height": 1080
+     },
+     "trash_contours_count": 2,
+     "trash_details": [...],
+     "container_dimensions": {
+       "width": 640,
+       "height": 480,
+       "depth": 300
+     }
+   }
+
+3. Cek kesehatan API:
+   GET /health
+
+   Response:
+   {
+     "status": "healthy"
+   }
